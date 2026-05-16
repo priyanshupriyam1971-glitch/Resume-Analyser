@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Resume Analyzer</h1>
+
+        <form action="/analyze" method="POST"
+            enctype="multipart/form-data">
+
+            <input type="file" name="resume" required>
+
+            <button type="submit">Analyze Resume</button>
+
+        </form>
+
+        {% if error %}
+        <p class="error">{{error}}</p>
+        {% endif %}
+
+        {% if score %}
+
+        <div class="result-card">
+
+            <h2>ATS Score</h2>
+
+            <div class="progress-bar">
+                <div class="progress" style="width: {{score}}%">
+                    {{score}}%
+                </div>
+            </div>
+
+            <h3>Detected Skills</h3>
+
+            <div class="skills">
+
+                {% for skill in skills %}
+                <span>{{skill}}</span>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Chatbot -->
+
+        <div class="chat-container">
+
+            <h2>AI Career Assistant</h2>
+
+            <div class="chat-box" id="chat-box">
+
+                <div class="bot-message">
+                    Hello 👋 Ask me how to improve your resume.
+                </div>
+
+            </div>
+
+            <div class="chat-input">
+
+                <input type="text"
+                    id="message"
+                    placeholder="Ask something...">
+
+                <button onclick="sendMessage()">Send</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        let skills = {{ skills|tojson if skills else '[]' }};
+    </script>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
